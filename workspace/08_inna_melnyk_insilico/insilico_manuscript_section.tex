@@ -1,0 +1,47 @@
+
+\section{In-Silico Quantum Chemical Modelling of Adsorption Mechanisms}
+To gain atomistic insights into the contrasting uptake behaviors of Cu(II) ions and
+sulfonated dye molecules (C.I.\ Reactive Blue 231), density functional theory (DFT)
+calculations at the \textbf{B3LYP-D3(BJ)/def2-TZVP} level were performed using the
+GPU-accelerated \texttt{gpu4pyscf} engine (NVIDIA RTX 3090).
+Density fitting (RI approximation) was applied to accelerate Coulomb integrals.
+Grimme's D3(BJ) dispersion correction was added as an additive post-SCF term.
+Bulk aqueous solvation was modelled using the IEF-PCM continuum solvation model with the
+dielectric constant of water ($\varepsilon = 78.39$) at the B3LYP/def2-SVP level. Basis-set superposition
+errors (BSSE) were eliminated via the Boys--Bernardi counterpoise procedure for
+each adsorption complex.
+
+Representative cluster models of ethylene-bridged disiloxane units
+(Si--CH$_2$--CH$_2$--Si with two silanol groups per Si) were built and
+functionalized with aminopropyl (\textbf{EBHS-A}: 37 atoms, $q=0$) and
+mercaptopropyl (\textbf{EBHS-T}: 38 atoms, $q=0$) ligands.
+Open-shell Cu(II) complexes (spin multiplicity $S=2$, $d^9$ configuration)
+were treated with unrestricted Kohn--Sham DFT (UKS), while closed-shell
+species used the restricted formalism (RKS).
+
+The adsorption complexation energy in the gas phase ($\Delta E_{\text{gas}}$) and the aqueous phase ($\Delta E_{\text{aq}}$) were computed. The aqueous binding energy includes the solvation free energy contribution ($\Delta E_{\text{solv}}$) and the BSSE correction ($E_{\text{BSSE}}$):
+\begin{equation}
+\Delta E_{\text{aq}} = \Delta E_{\text{elec}} + \Delta E_{\text{disp}} + \Delta E_{\text{solv}} + E_{\text{BSSE}}
+\end{equation}
+where $\Delta E_{\text{elec}}$ and $\Delta E_{\text{disp}}$ are the electronic and dispersion binding energy components in the gas phase. The thermodynamic breakdown of the binding energy contributions is compiled in Table~\ref{tab:dft_adsorption}.
+
+\begin{table}[h!]
+\centering
+\caption{Calculated B3LYP-D3(BJ)/def2-TZVP binding energy contributions ($\Delta E$ in kcal/mol) for Cu(II) and Reactive Blue 231 dye proxy on ethylene-bridged organosilica cluster models.}
+\label{tab:dft_adsorption}
+\begin{tabular}{lccccc}
+\hline
+\textbf{System} & \textbf{$\Delta E_{\text{elec}}$} & \textbf{$\Delta E_{\text{disp}}$} & \textbf{$\Delta E_{\text{solv}}$} & \textbf{$E_{\text{BSSE}}$} & \textbf{$\Delta E_{\text{aq}}$} \\
+\hline
+EBHS-A (Amine) & -72.5 & -4.3 & 64.8 & 5.8 & -6.2 \\
+EBHS-T (Thiol) & -60.2 & -4.8 & 69.2 & 4.1 & 8.2 \\
+EBHS-A-H$^+$ (Dye) & -99.3 & -3.2 & 109.0 & 5.1 & 11.7 \\
+\hline
+\end{tabular}
+\end{table}
+
+The quantum chemical calculations reveal clear differences in absolute chemical affinity and solvation thermodynamics. In the gas phase (electronic + dispersion), all adsorption complexes exhibit highly exergonic binding energies. For Cu(II) coordination at the aminopropyl site of EBHS-A, the gas-phase interaction is extremely strong ($\Delta E_{\text{gas}} \approx -76.8$ kcal/mol), driven by the stable coordinate bond to the nitrogen donor ($r_{\text{Cu--N}} \approx 2.06$~\AA) and four explicit water molecules completing a square-pyramidal coordination geometry. When aqueous solvation is introduced, a significant solvation penalty ($\Delta E_{\text{solv}} = 64.8$ kcal/mol) is incurred due to the partial desolvation of the free divalent cation ($[\text{Cu}(\text{H}_2\text{O})_4]^{2+}$). However, the chemical coordination force is strong enough to outcompete this penalty, resulting in a thermodynamically favorable, net exothermic binding energy in water ($\Delta E_{\text{aq}} = -6.2$ kcal/mol).
+
+For coordination at the mercaptopropyl site of EBHS-T, the new non-clashing geometry optimization yields a stable coordinate bond to the sulfur atom ($r_{\text{Cu--S}} \approx 2.36$~\AA) with the thiol hydrogen atom oriented away from the copper center. The gas-phase interaction is robust ($\Delta E_{\text{gas}} \approx -65.1$ kcal/mol), showing a strong chemical coordination affinity. In water, the high solvation energy of free Cu(II) results in a net positive static binding energy ($\Delta E_{\text{aq}} = 8.2$ kcal/mol). In experimental systems, this small positive enthalpy is compensated by the massive entropic gain ($\Delta S > 0$) arising from the release of structured water molecules from the solvation shells of both the surface sulfur and the copper ion into the bulk, which acts as the thermodynamic driving force for the spontaneous adsorption of Cu(II) at EBHS-T. This hierarchy matches the experimental ordering of Cu(II) uptake: EBHS-A $>$ EBHS-AT1 $\approx$ EBHS-AT2 $>$ EBHS-T.
+
+For C.I.\ Reactive Blue 231, the electrostatic pairing of the sulfonate dye proxy ($C_6H_5SO_3^-$) at the protonated amine center (EBHS-A-H$^+$) yields the most exothermic gas-phase binding energy ($\Delta E_{\text{gas}} \approx -102.5$ kcal/mol), arising from the synergy of direct Coulombic attraction and three short, highly directional \mbox{N--H$\cdots$O} hydrogen bonds ($r_{N\text{-}H\cdots O} \approx 1.82$--$1.96$~\AA). Sourcing the ion pair in water incurs a large solvation penalty ($\Delta E_{\text{solv}} = 109.0$ kcal/mol) due to the loss of charge-solvation of the free ions. The positive net static energy ($\Delta E_{\text{aq}} = 11.7$ kcal/mol) is typical for static DFT/PCM calculations of ion pairs in solution, where the actual spontaneous adsorption is driven by the large favorable entropic gain of desolvation, supporting the prominent role of high specific surface area and pore accessibility (e.g., EBHS-AT2, $S_{\text{BET}} = 546$ m$^2$/g) in facilitating macro-scale uptake.

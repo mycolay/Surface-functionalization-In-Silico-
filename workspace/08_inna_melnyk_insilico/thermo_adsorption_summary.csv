@@ -1,0 +1,4 @@
+Interaction,Delta_E_eV,Delta_E_kcal_mol,Interpretation
+Cu(II)_Amine_Coordination,-3.2373,-74.65,Strong Coordination bond (Chemsorption)
+Cu(II)_Thiol_Coordination,-2.4311,-56.06,Moderate/Weak Coordination in water
+RB231_Sulfonate_Amine_H-Bonding,-4.7660,-109.91,Strong Electrostatic H-bonding

@@ -1,0 +1,30 @@
+# Virtual environments
+workspace/wsl_env/
+wsl_env/
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Large temporary files and logs
+*.log
+*.out
+*.aux
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Compiled PDF files (we want to keep the final article PDF, so we will except it)
+*.pdf
+!стаття/BifNS_article.pdf
+
+# OS specific
+.DS_Store
+Thumbs.db

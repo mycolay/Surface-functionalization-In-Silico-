@@ -1,0 +1,37 @@
+{
+  "tzvp": {
+    "ebhs_a": -32959.535995796854,
+    "ebhs_a_h": -32969.639384017515,
+    "ebhs_t": -42288.9722800022,
+    "cu_aqua": -52948.72808558659,
+    "dye_anion": -23287.38688907932,
+    "complex_cu_amine": -85911.40896257201,
+    "complex_cu_thiol": -95231.91382323258,
+    "complex_dye": -56261.33112410625
+  },
+  "d3bj": {
+    "ebhs_a": 0.0,
+    "ebhs_a_h": 0.0,
+    "ebhs_t": 0.0,
+    "cu_aqua": 0.0,
+    "dye_anion": 0.0,
+    "complex_cu_amine": 0.0,
+    "complex_cu_thiol": 0.0,
+    "complex_dye": 0.0
+  },
+  "delta_smd": {
+    "ebhs_a": 0.0,
+    "ebhs_a_h": 0.0,
+    "ebhs_t": 0.0,
+    "cu_aqua": 0.0,
+    "dye_anion": 0.0,
+    "complex_cu_amine": 0.0,
+    "complex_cu_thiol": 0.0,
+    "complex_dye": 0.0
+  },
+  "bsse": {
+    "complex_cu_amine": -0.2527246914614807,
+    "complex_cu_thiol": -0.15305250797246117,
+    "complex_dye": -0.221060027663043
+  }
+}
